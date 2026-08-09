@@ -1,0 +1,20 @@
+.container {
+    border: 2px solid black;
+    margin: auto;
+}
+
+.center {
+    text-align: center;
+    margin: auto;
+    color: rgb(5, 5, 150);
+}
+
+.input-form {
+    border: 1px solid blue;
+    width: 600px;
+    height: 500px;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: right;
+    margin: auto;
+}

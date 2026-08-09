@@ -1,46 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
     <title>Register</title>
 </head>
+
 <body>
-    <header>
-        <div>
+    <div class="container">
+
+        <header class="center">
             <h1>Trekking Management Application</h1>
-        </div>
-    </header>
+        </header>
 
-    <mian>
-        <div>
-            <h3>REGISTER - NEW USER</h3>
-        </div>
-
-        <div>
+        <main class="input-form">
             <form>
-                <label>FULL NAME: </label><input type="text" name="full_name" placeholder="Elon Musk">
-                <br>
-                <label>EMAIL ID: </label><input type="email" name="email_id" placeholder="elonmusk@hotmail.com">
-                <br>
-                <label>PASSWORD: </label><input type="password" name="password" placeholder="Password">
-                <br>
-                <label>CONFIM PASSWORD: </label><input type="password" name="password" placeholder="Confirm Password">
-                <br>
-                <label>ACCOUNT TYPE: </label>
-                    <select name="user_type">
-                        <option value="User">User (Trekker)</option>
-                        <option value="Trek Staff">Trek Staff</option>
-                        <option value="Admin">Admin</option>
-                    </select>
-                <br>
-                <input type="submit" value="REGISTER">
+                <h3 class="center">Register</h3>
+                <table class="center">
+                    <tr>
+                        <td><label>FULL NAME: </label></td>
+                        <td><input type="text" name="full_name" placeholder="Elon Musk"></td>
+                    </tr>
+                    <tr>
+                        <td><label>EMAIL ID: </label></td>
+                        <td><input type="email" name="email_id" placeholder="elonmusk@hotmail.com"></td>
+                    </tr>
+                    <tr>
+                        <td><label>PASSWORD: </label></td>
+                        <td><input type="password" name="password" placeholder="Password"></td>
+                    </tr>
+                    <tr>
+                        <td><label>ACCOUNT TYPE: </label></td>
+                        <td><select name="user_type">
+                                <option value="User">User (Trekker)</option>
+                                <option value="Trek Staff">Trek Staff</option>
+                                <option value="Admin">Admin</option>
+                            </select></td>
+                    </tr>
+                    <tr>
+                        <td><input type="submit" value="REGISTER"></td>
+                        <td><a href="./login_page.html">Already have an account?</a></td>
+                    </tr>
+                </table>
             </form>
-        </div>
+        </main>
 
-        <div>
-            Already have an account? <a href="https://www.google.com">Login Here!</a>
-        </div>
-    </mian>
+    </div>
 </body>
+
 </html>
