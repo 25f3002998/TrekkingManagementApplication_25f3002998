@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+    <header>
+        <div>
+            <h1>Trekking Management Application</h1>
+        </div>
+    </header>
+
+    <mian>
+        <div>
+            <h3>REGISTER - NEW USER</h3>
+        </div>
+
+        <div>
+            <form>
+                <label>FULL NAME: </label><input type="text" name="full_name" placeholder="Elon Musk">
+                <br>
+                <label>EMAIL ID: </label><input type="email" name="email_id" placeholder="elonmusk@hotmail.com">
+                <br>
+                <label>PASSWORD: </label><input type="password" name="password" placeholder="Password">
+                <br>
+                <label>CONFIM PASSWORD: </label><input type="password" name="password" placeholder="Confirm Password">
+                <br>
+                <label>ACCOUNT TYPE: </label>
+                    <select name="user_type">
+                        <option value="User">User (Trekker)</option>
+                        <option value="Trek Staff">Trek Staff</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                <br>
+                <input type="submit" value="REGISTER">
+            </form>
+        </div>
+
+        <div>
+            Already have an account? <a href="https://www.google.com">Login Here!</a>
+        </div>
+    </mian>
+</body>
+</html>
