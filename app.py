@@ -1,18 +1,21 @@
 from flask import Flask
+import os
 from application.models import db
 
-app=None #App was below become a local variabl
+app=Flask(__name__)
+app.secret_key=os.environ.get('TMA_SECRET_KEY','tma-dev-secret')
 
-#creating configuration b/w app. controller and db model
-def setup_app():
-    app=Flask(__name__)
-    app.config["SQLALCHEMY_DATABASE_URI"]="sqlite:///tma.sqlite3" #mysql, postr alternatives
-    db.init_app(app) #linking b/w db & flask
-    app.app_context().push() #Giving access of my current app to other modules
-    print("TMA app setup done...")
+basedir=os.path.abspath(os.path.dirname(__file__))
+db_path=os.path.join(basedir,'instance','tma.sqlite3')
+app.config["SQLALCHEMY_DATABASE_URI"]=f"sqlite:///{db_path}"
 
-#executable of flask
-setup_app() #calling
-from application.controller import *
+db.init_app(app)
+app.app_context().push()
+print("TMA app setup done...")
+
+from application import controller
+
+app.register_blueprint(controller.bp)
+
 if __name__=="__main__":
     app.run(debug=True)

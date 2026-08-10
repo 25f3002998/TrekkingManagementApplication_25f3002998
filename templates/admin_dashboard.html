@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/style.css">
-    <title>Register</title>
+    <title>Admin Dashboard</title>
 </head>
 
 <body>
@@ -15,85 +15,177 @@
             <h1>Trekking Management Application</h1>
         </header>
 
-        <div style="text-align: right;">
-            <input type="text" name="search_txt"> | <input type="button" value="Search">
-        </div>
-
         <main class="dashboard-form">
-            <form>
-                <h3 class="center">Admin Dashboard</h3>
+            <div class="container">
+                <br>
+                <div>
+                    <h3 class="center">Admin Dashboard</h3>
+                </div>
+                <br>
+                <div class="center" style="margin-bottom: 12px;">
+                    <strong>Totals:</strong>
+                    Users: {{total_users}} |
+                    Staff: {{total_staff}} |
+                    Admins: {{total_admins}} |
+                    Treks: {{total_treks}} |
+                    Bookings: {{total_bookings}}
+                </div>
 
-                <table class="center" name="Staff" border="1">
-                    <caption>Registered Staff</caption>
-                    <tr>
-                        <td>Staff Name</td>
-                        <td><a href="#" class="btn-link">Update</a></td>
-                        <td><a href="#" class="btn-done">Mark as Complete</a></td>
-                        <td><a href="#" class="btn-danger">Cancel</a></td>
-                    </tr>
-                    <tr>
-                        <td>Staff Name</td>
-                        <td><input type="button" value="Edit"></td>
-                        <td><input type="button" value="Delete"></td>
-                        <td><input type="button" value="Blacklist"></td>
-                    </tr>
-                </table>
+                <div>
+                    <table class="center" border="1">
+                        <caption>Pending Staff Requests</caption>
+                        <thead>
+                            <tr>
+                                <th>Staff Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for staff in pending_staff %}
+                            <tr>
+                                <td>{{staff.name}}</td>
+                                <td>{{staff.email}}</td>
+                                <td>Pending</td>
+                                <td>
+                                    <form method="post" action="{{url_for('main.approve_staff', staff_id=staff.id)}}">
+                                        <input type="submit" value="Approve">
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
 
-                <table class="center" name="Users" border="1">
-                    <caption>Registered Users (Trekkers)</caption>
-                    <tr>
-                        <td>Trekker Name</td>
-                        <td><input type="button" value="Edit"></td>
-                        <td><input type="button" value="Delete"></td>
-                        <td><input type="button" value="Blacklist"></td>
-                    </tr>
-                    <tr>
-                        <td>Trekker Name</td>
-                        <td><input type="button" value="Edit"></td>
-                        <td><input type="button" value="Delete"></td>
-                        <td><input type="button" value="Blacklist"></td>
-                    </tr>
-                </table>
+                <br>
 
-                <table class="center" name="Upcoming_Treks" border="1">
-                    <caption>Upcoming Treks</caption>
-                    <thead>
-                        <tr>
-                            <th>Treks Name</th>
-                            <th>User$COUNT</th>
-                            <th>Trek Staff</th>
-                            <th>Location</th>
-                            <th>DIFFICULITY</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for d in app_data %}
-                        <tr>
-                            <td>what</td>
-                            <td>count</td>
-                            <td>{{d.staff_name}}</td>
-                            <td>{{d.trek_name}}</td>
-                            <td>{{d.trek_diff}}</td>
-                            <td><input type="button" value="View***"></td>
-                            <td><input type="button" value="Edit"></td>
-                            <td><input type="button" value="Delete"></td>
-                        </tr>
-                        {%endfor%}
-                    </tbody>
-                    <!--ADD NEW TRACK-->
-                </table>
-            </form>
+                <div>
+                    <table class="center" border="1">
+                        <caption>Approved Staff</caption>
+                        <thead>
+                            <tr>
+                                <th>Staff Name</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for staff in approved_staff %}
+                            <tr>
+                                <td>{{staff.name}}</td>
+                                <td>{{staff.email}}</td>
+                                <td>Approved</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <br>
+                <hr>
+
+                <div class="center">
+                    <p><a href="{{url_for('main.create_trek')}}">Add New Trek</a></p>
+                </div>
+
+                <div>
+                    <table class="center" border="1">
+                        <caption>Upcoming Treks</caption>
+                        <thead>
+                            <tr>
+                                <th>Treks Name</th>
+                                <th>Bookings</th>
+                                <th>Trek Staff</th>
+                                <th>Location</th>
+                                <th>Difficulty Level</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in upcoming_treks %}
+                            {% set t=item.t %}
+                            <tr>
+                                <td>{{t.name}}</td>
+                                <td>{{item.bookings_count}}</td>
+                                <td>
+                                    {% if item.assigned_staff_label=='-' %}
+                                    Assign Staff:
+                                    <form method="post" action="{{url_for('main.assign_staff', trek_id=t.id)}}">
+                                        <select name="staff_id">
+                                            <option value="">Select staff</option>
+                                            {% for staff in approved_staff %}
+                                            <option value="{{staff.id}}">{{staff.name}}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <input type="submit" value="Assign">
+                                    </form>
+                                    {% else %}
+                                    {{item.assigned_staff_label}}
+                                    {% endif %}
+                                </td>
+                                <td>{{t.location}}</td>
+                                <td>{{item.difficulty_label}}</td>
+                                <td>{{t.start_date if t.start_date else '-'}}</td>
+                                <td>{{t.end_date if t.end_date else '-'}}</td>
+                                <td>{{item.status}}</td>
+                                <td>
+                                    <a href="{{url_for('main.edit_trek', trek_id=t.id)}}">Edit</a> |
+                                    <a href="{{url_for('main.delete_trek', trek_id=t.id)}}"
+                                        onclick="return confirm('Delete this trek?')">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <br>
+
+                <div>
+                    <table class="center" border="1">
+                        <caption>Completed Treks</caption>
+                        <thead>
+                            <tr>
+                                <th>Treks Name</th>
+                                <th>Bookings</th>
+                                <th>Trek Staff</th>
+                                <th>Location</th>
+                                <th>Difficulty Level</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in completed_treks %}
+                            {% set t = item.t %}
+                            <tr>
+                                <td>{{t.name}}</td>
+                                <td>{{item.bookings_count}}</td>
+                                <td>
+                                    {{item.assigned_staff_label or '-'}}
+                                </td>
+                                <td>{{t.location}}</td>
+                                <td>{{item.difficulty_label}}</td>
+                                <td>{{t.start_date if t.start_date else '-'}}</td>
+                                <td>{{t.end_date if t.end_date else '-'}}</td>
+                                <td>{{item.status}}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <br>
+                </div>
+
+            </div>
         </main>
 
-        <footer class="center">
-            <p>&copy; <span id="year"></span> All Rights Reserved.</p>
-        </footer>
-
     </div>
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
 </body>
 
 </html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Staff Dashboard</title>
+</head>
+
+<body>
+    <div class="container">
+        <header class="center">
+            <h1>Trekking Management Application</h1>
+        </header>
+
+        <main class="dashboard-form">
+            <form>
+                <h3 class="center">Staff Dashboard</h3>
+
+                <table class="center" border="1">
+                    <caption>Staff Details</caption>
+                    <tr>
+                        <td>Name</td>
+                        <td>{{ staff_name }}</td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>{{ staff_email }}</td>
+                    </tr>
+                    <tr>
+                        <td>Total Assigned Treks</td>
+                        <td>{{ assigned_count }}</td>
+                    </tr>
+                    <tr>
+                        <td>Live Treks</td>
+                        <td>{{ live_count }}</td>
+                    </tr>
+                    <tr>
+                        <td>Completed Treks</td>
+                        <td>{{ completed_count }}</td>
+                    </tr>
+                </table>
+
+                <table class="center" border="1">
+                    <caption>Live Treks</caption>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Difficulty</th>
+                            <th>Slots</th>
+                            <th>Bookings</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in live_treks %}
+                        {% set t = item.t %}
+                        <tr>
+                            <td>{{ t.name }}</td>
+                            <td>{{ t.location if t.location else '-' }}</td>
+                            <td>{{ item.difficulty_label }}</td>
+                            <td>{{ t.available_slots }}</td>
+                            <td>{{ item.bookings_count }}</td>
+                            <td>{{ t.start_date if t.start_date else '-' }}</td>
+                            <td>{{ t.end_date if t.end_date else '-' }}</td>
+                            <td>{{ item.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <table class="center" border="1">
+                    <caption>Completed Treks</caption>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Difficulty</th>
+                            <th>Bookings</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in completed_treks %}
+                        {% set t = item.t %}
+                        <tr>
+                            <td>{{ t.name }}</td>
+                            <td>{{ t.location if t.location else '-' }}</td>
+                            <td>{{ item.difficulty_label }}</td>
+                            <td>{{ item.bookings_count }}</td>
+                            <td>{{ t.start_date if t.start_date else '-' }}</td>
+                            <td>{{ t.end_date if t.end_date else '-' }}</td>
+                            <td>{{ item.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

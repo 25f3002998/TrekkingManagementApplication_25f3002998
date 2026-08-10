@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/style.css">
     <title>Register</title>
 </head>
+
 <body>
     <div class="container">
 
@@ -27,7 +29,7 @@
                     </tr>
                     <tr>
                         <td><input type="submit" value="Login"></td>
-                        <td><a href="./register_page.html">Don't have an account?</a></td>
+                        <td><a href="{{ url_for('main.register') }}">Don't have an account?</a></td>
                     </tr>
                 </table>
             </form>
@@ -35,4 +37,5 @@
 
     </div>
 </body>
+
 </html>

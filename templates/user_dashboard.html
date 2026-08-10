@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>User Dashboard</title>
+</head>
+
+<body>
+    <div class="container">
+        <header class="center">
+            <h1>Trekking Management Application</h1>
+        </header>
+
+        <main class="dashboard-form">
+            <form>
+                <h3 class="center">User Dashboard</h3>
+
+                <table class="center" border="1">
+                    <caption>User Details</caption>
+                    <tr>
+                        <td>Name</td>
+                        <td>{{ user_name }}</td>
+                    </tr>
+                    <tr>
+                        <td>Email</td>
+                        <td>{{ user_email }}</td>
+                    </tr>
+                    <tr>
+                        <td>Booked Treks</td>
+                        <td>{{ booked_count }}</td>
+                    </tr>
+                </table>
+
+                <table class="center" border="1">
+                    <caption>Available Open Treks</caption>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Difficulty</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in open_treks %}
+                        {% set t = item.t %}
+                        <tr>
+                            <td>{{ t.name }}</td>
+                            <td>{{ t.location if t.location else '-' }}</td>
+                            <td>{{ item.difficulty_label }}</td>
+                            <td>{{ t.start_date if t.start_date else '-' }}</td>
+                            <td>{{ t.end_date if t.end_date else '-' }}</td>
+                            <td><a href="{{ url_for('main.book_trek', trek_id=t.id) }}">Book</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <table class="center" name="History" border="1">
+                    <caption>User History</caption>
+                    <thead>
+                        <tr>
+                            <th>Sl.no</th>
+                            <th>Booking Date</th>
+                            <th>Trek Name</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in booking_history %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ row.booking_date }}</td>
+                            <td>{{ row.trek_name }}</td>
+                            <td>{{ row.location }}</td>
+                            <td>{{ row.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

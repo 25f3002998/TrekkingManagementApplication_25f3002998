@@ -10,20 +10,25 @@
     color: rgb(5, 5, 150);
 }
 
+hr {
+  border: none;
+  height: 2px;
+  background-color: blue;
+}
+
+
 .input-form {
     border: 1px solid blue;
     width: 600px;
     height: 500px;
     border-radius: 10px;
     font-size: 16px;
-    text-align: justify;
-    /* justify-content: right; */
+    
     margin: auto;
-    /* padding: auto; */
-    /* align-items: right;
-    align-content: right;
-    align-self: right; */
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .dashboard-form{
