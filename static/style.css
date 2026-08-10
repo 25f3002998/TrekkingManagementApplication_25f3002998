@@ -15,6 +15,19 @@
     height: 500px;
     border-radius: 10px;
     font-size: 16px;
-    text-align: right;
+    text-align: justify;
+    /* justify-content: right; */
+    margin: auto;
+    /* align-items: right;
+    align-content: right;
+    align-self: right; */
+
+}
+
+.dashboard-form{
+    border: 1px solid blue;
+    border-radius: 10px;
+    font-size: 14px;
+    /* text-align: justify; */
     margin: auto;
 }

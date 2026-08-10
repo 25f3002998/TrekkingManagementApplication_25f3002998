@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Register</title>
+</head>
+
+<body>
+    <div class="container">
+
+        <header class="center">
+            <h1>Trekking Management Application</h1>
+        </header>
+
+        <div style="text-align: right;">
+            <input type="text" name="search_txt"> | <input type="button" value="Search">
+        </div>
+
+        <main class="dashboard-form">
+            <form>
+                <div>User Details</div>
+                <table>
+                    <tr>
+                        <td>Name : </td>
+                        <td>xxxxx</td>
+                    </tr>
+                    <tr>
+                        <td>Email : </td>
+                        <td>xxxxx</td>
+                    </tr>
+                    <tr>
+                        <td>$COUNT : </td>
+                        <td>xxxxx</td>
+                    </tr>
+                </table>
+
+                <table class="center" name="History" border="1">
+                    <caption>$User History</caption>
+                    <thead>
+                        <tr>
+                            <th>Sl.no</th>
+                            <th>DATE***</th>
+                            <th>Trek Name</th>
+                            <th>Staff</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>xx/xx/xxxx</td>
+                            <td>Trek_HILL</td>
+                            <td>RAM</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>1 Aug</td>
+                            <td>Trek_HILL</td>
+                            <td>RAM</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>1 Aug</td>
+                            <td>Trek_HILL</td>
+                            <td>RAM</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- <table class="center" name="Users" border="1">
+                    <caption>Registered Users (Trekkers)</caption>
+                    <tr>
+                        <td>Trekker Name</td>
+                        <td><input type="button" value="Edit"></td>
+                        <td><input type="button" value="Delete"></td>
+                        <td><input type="button" value="Blacklist"></td>
+                    </tr>
+                    <tr>
+                        <td>Trekker Name</td>
+                        <td><input type="button" value="Edit"></td>
+                        <td><input type="button" value="Delete"></td>
+                        <td><input type="button" value="Blacklist"></td>
+                    </tr>
+                </table> -->
+
+                <!-- <table class="center" name="Upcoming_Treks" border="1">
+                    <caption>Upcoming Treks</caption>
+                    <tr>
+                        <td>Treks Name</td>
+                        <td>User</td>
+                        <td>Trek Staff</td>
+                        <td>Location</td>
+                        <td>DIFFICULITY</td>
+                        <td><input type="button" value="View***"></td>
+                        <td><input type="button" value="Edit"></td>
+                        <td><input type="button" value="Delete"></td>
+                    </tr>
+                    <tr>
+                        <td>Treks Name</td>
+                        <td>User</td>
+                        <td>Trek Staff</td>
+                        <td>Location</td>
+                        <td>DIFFICULITY</td>
+                        <td><input type="button" value="View***"></td>
+                        <td><input type="button" value="Edit"></td>
+                        <td><input type="button" value="Delete"></td>
+                    </tr>
+
+                </table> -->
+                <!--ADD NEW TRACK-->
+            </form>
+        </main>
+
+        <footer class="center">
+            <p>&copy; <span id="year"></span> All Rights Reserved.</p>
+        </footer>
+
+    </div>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
