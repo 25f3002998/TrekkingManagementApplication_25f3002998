@@ -38,28 +38,3 @@ hr {
     /* text-align: justify; */
     margin: auto;
 }
-
-.btn-link{
-    display: inline-block;
-    padding: 4px 10px;
-    text-decoration: none;
-    font-family: sans-serif;
-    font-weight: bold;
-    background-color: #007bff;
-    color: #ffffff;
-    border-radius: 4px;
-    transition: background-color 0.2s ease;
-    cursor: pointer;
-}
-
-.btn-danger{
-    background-color: maroon;
-    color: #ffffff;
-    border-radius: 4px;
-}
-
-.btn-done{
-    background-color: darkgreen;
-    color: #ffffff;
-    border-radius: 4px;
-}
