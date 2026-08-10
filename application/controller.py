@@ -62,11 +62,11 @@ def register():
     #when request type is GET
     return render_template("register_page.html")
 
-#data_dictionary
-app_dict=[
-    {"trek_name":"abc","staff_name":"xyz","diff":"Neuro"},
-    {"trek_name":"Leh","staff_name":"Steve","diff":"Medium"}
-]
+# #data_dictionary
+# app_dict=[
+#     {"trek_name":"abc","staff_name":"xyz","diff":"Neuro"},
+#     {"trek_name":"Leh","staff_name":"Steve","diff":"Medium"}
+# ]
 
 @app.route("/admin")
 def admin_dashboard():
