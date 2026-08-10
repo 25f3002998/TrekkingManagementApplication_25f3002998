@@ -16,7 +16,7 @@
         </header>
 
         <main class="input-form">
-            <form>
+            <form action="/register" method="POST">
                 <h3 class="center">REGISTER</h3>
 
                 <table class="center">
@@ -29,15 +29,19 @@
                         <td><input type="email" name="email_id" placeholder="elon@gmail.com"></td>
                     </tr>
                     <tr>
+                        <td><label>Contact No:</label></td>
+                        <td><input type="integer" name="contact_no" placeholder="1234567890"></td>
+                    </tr>
+                    <tr>
                         <td><label>Password:</label></td>
                         <td><input type="password" name="password" placeholder="Password"></td>
                     </tr>
                     <tr>
                         <td><label>Acount Type:</label></td>
                         <td><select name="user_type">
-                                <option value="User">User</option>
-                                <option value="Staff">Staff</option>
-                                <option value="None" disabled selected>Admin</option>
+                                <option value="2">User</option>
+                                <option value="1">Staff</option>
+                                <option value="none" disabled selected>Admin</option>
                             </select></td>
                     </tr>
                     <tr>
@@ -45,6 +49,7 @@
                         <td><a href="./login_page.html">Already have an account?</a></td>
                     </tr>
                 </table>
+                <h6>{{err_msg}}</h6>
 
             </form>
         </main>

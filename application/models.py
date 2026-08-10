@@ -11,8 +11,8 @@ class user_credentials(db.Model):
     password=db.Column(db.String,nullable=False)
     role=db.Column(db.Integer,nullable=False) #allowed only admin:0/staff:1/user:2
     #Relation column linking parent to child. Ex: linking to trekker/staff profile
-    trekker=db.relationship('Trekker_Profile',cascade='all,delete',backref='user_credentials')
-    staff=db.relationship('Staff_Profile',cascade='all,delete',backref='user_credentials')
+    trekker=db.relationship('trekker_profile',cascade='all,delete',backref='user_credentials')
+    staff=db.relationship('staff_profile',cascade='all,delete',backref='user_credentials')
 
 class trekker_profile(db.Model):
     __tablename__='trekker_profile'

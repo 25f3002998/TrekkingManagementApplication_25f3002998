@@ -12,7 +12,7 @@ def setup_app():
     print("TMA app is setup done...")
 
 #executable of flask
-setup_app() #caling
+setup_app() #calling
 from application.controller import *
 if __name__=="__main__":
     app.run(debug=True)
