@@ -3,9 +3,13 @@ Web-based Trekking Management System with role-based access (Admin/Staff/User) t
 
 # MVC
 
-# View implementation
-HTML/CSS
+## View implementation
+HTML
+CSS
+Jinja2
 
-# Controller
+## Controller
+Python
+Flask
 
-# Model
+## Model

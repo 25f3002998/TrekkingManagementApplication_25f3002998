@@ -57,26 +57,30 @@
 
                 <table class="center" name="Upcoming_Treks" border="1">
                     <caption>Upcoming Treks</caption>
-                    <tr>
-                        <td>Treks Name</td>
-                        <td>User</td>
-                        <td>Trek Staff</td>
-                        <td>Location</td>
-                        <td>DIFFICULITY</td>
-                        <td><input type="button" value="View***"></td>
-                        <td><input type="button" value="Edit"></td>
-                        <td><input type="button" value="Delete"></td>
-                    </tr>
-                    <tr>
-                        <td>Treks Name</td>
-                        <td>User</td>
-                        <td>Trek Staff</td>
-                        <td>Location</td>
-                        <td>DIFFICULITY</td>
-                        <td><input type="button" value="View***"></td>
-                        <td><input type="button" value="Edit"></td>
-                        <td><input type="button" value="Delete"></td>
-                    </tr>
+                    <thead>
+                        <tr>
+                            <th>Treks Name</th>
+                            <th>User$COUNT</th>
+                            <th>Trek Staff</th>
+                            <th>Location</th>
+                            <th>DIFFICULITY</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for d in app_data %}
+                        <tr>
+                            <td>what</td>
+                            <td>count</td>
+                            <td>{{d.staff_name}}</td>
+                            <td>{{d.trek_name}}</td>
+                            <td>{{d.trek_diff}}</td>
+                            <td><input type="button" value="View***"></td>
+                            <td><input type="button" value="Edit"></td>
+                            <td><input type="button" value="Delete"></td>
+                        </tr>
+                        {%endfor%}
+                    </tbody>
                     <!--ADD NEW TRACK-->
                 </table>
             </form>
