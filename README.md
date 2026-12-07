@@ -89,7 +89,7 @@ TrekkingManagementApplication/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/25f3002998/TrekkingManagementApplication_25f3002998.git
 cd TrekkingManagementApplication
 ```
 
